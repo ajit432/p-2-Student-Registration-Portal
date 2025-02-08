@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %} Validation OTP Login | User {% endblock title %}
+{% block body  %}
+ <center>
+    <h1>Welcome To User Validation OTP  Login Page</h1>
+    <form  method="post" enctype="multipart/form-data">
+    {%csrf_token  %}
+     <label for="">Enter Your Otp</label>
+     <input type="text" name="otp" placeholder="Pleas Enter Your Otp"><br><br>
+
+    
+    <input type="submit" value="Submit OTP">
+    </form>    
+</center>
+
+
+{% endblock body  %}

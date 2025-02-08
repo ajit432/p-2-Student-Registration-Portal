@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %} Home | User {% endblock title %}
+
+{% block css %}../static/css/home.css{% endblock css %}
+
+{% block body  %}
+<!-- <link rel="stylesheet" href="../static/css/home.css"> -->
+
+<center>
+    {% if UO %}
+    <h1>Welcome To First name: {{UO.first_name}}</h1>
+    <h2>Your Phone Number Is: {{PO.Phone}}</h2>
+    <h2>Your Addresh is: {{PO.Addresh}}</h2>
+    <!-- <h2>Your Username is: {{PO.username.username}}</h2> -->
+
+    {% else %}
+    <h1>Welcome To Home Page</h1>
+    {% endif %}
+</center>
+{% endblock body  %}

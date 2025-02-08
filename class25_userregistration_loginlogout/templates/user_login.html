@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %} Login | User {% endblock title %}
+
+{% block css %}../static/css/login.css{% endblock css %}
+
+{% block body  %}
+ <center>
+    <h1>Welcome To User Register  Page</h1>
+    <form  method="post" enctype="multipart/form-data">
+    {%csrf_token  %}
+     <label for="">Username</label>
+     <input type="text" name="username" placeholder="Pleas Enter Your Username"><br><br>
+
+     <label for="">Password</label>
+     <input type="text" name="Password" placeholder="Pleas Enter Your Password"><br><br>
+     
+     <a href="{% url 'getusername' %}">Forget Password</a><br>
+     <a href="{% url 'login_with_otp' %}">Login With OTP</a><br>
+    <input type="submit" value="Register">
+    </form>    
+</center>
+
+
+{% endblock body  %}

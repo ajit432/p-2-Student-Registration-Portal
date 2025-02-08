@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %} Edit Profile | User {% endblock title %}
+
+ 
+
+{% block body  %}
+ <center>
+ 
+    <h1>Welcome To Edit Profile Page </h1>
+    <!-- <h1>Welcome To {{UO.first_name}}</h1>
+    <h2>Hello {{PO.username.username}}</h2>
+    <h2>Your Phone Number Is: {{PO.Phone}}</h2>
+    <h2>Your Addresh is: {{PO.Addresh}}</h2> -->
+ 
+
+    <form  method="post">
+        {% csrf_token %}
+        <label for="">Edit First Name:</label>
+        <input type="text" name="edit_firstname" placeholder="First Name" value="{{UO.first_name}}"  ><br><br>
+
+        <label for="">Edit last Name:</label>
+        <input type="text" name="edit_lastname" placeholder="last Name" value="{{UO.last_name}}"><br><br>
+
+        <label for="">Edit Email address:</label>
+        <input type="text" name="edit_email" placeholder="Email address" value="{{UO.email}}"><br><br>
+
+        <label for="">Edit Phone:</label>
+        <input type="text" name="edit_phone" placeholder="Phone" value="{{PO.Phone}}" ><br><br>
+
+
+        <label for="">Edit Addresh:</label>
+        <input type="text" name="edit_addresh" placeholder="Addresh" value="{{PO.Addresh}}" ><br><br>
+
+
+        <!-- <label for="">Edit Profile Pic:</label>
+        <input type="text" name="edit_" placeholder="Profile Pic" ><br><br> -->
+
+        <input type="submit" value="Edit_Profile">
+
+         
+
+    </form>
+</center>
+{% endblock body  %}

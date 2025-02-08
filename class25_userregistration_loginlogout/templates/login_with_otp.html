@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %} Login with OTP | User {% endblock title %}
+{% block body  %}
+ <center>
+    <h1>Welcome To User Login with OTP  Page</h1>
+    <form  method="post" enctype="multipart/form-data">
+    {%csrf_token  %}
+     <label for="">Username</label>
+     <input type="text" name="username" placeholder="Pleas Enter Your Username"><br><br>
+    <input type="submit" value="Send OTP">
+    </form>    
+</center>
+{% endblock body  %}
