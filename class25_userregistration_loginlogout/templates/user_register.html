@@ -1,18 +1,313 @@
 {% extends "base.html" %}
+{% load static %}
 
-{% block title %} Register | User {% endblock title %}
+{% block title %}Register - StudyHub{% endblock title %}
 
-{% block css %}../static/css/register.css{% endblock css %}
-{% block body  %}
- <center>
-    <h1>Welcome To User Register  Page</h1>
-    <form  method="post" enctype="multipart/form-data">
-    {%csrf_token  %}
-    {{EUFO.as_p}}
-    {{EPFO.as_p}}
-    <input type="submit" value="Register">
-    </form>    
-</center>
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-7">
+            <!-- Header -->
+            <div class="text-center mb-5">
+                <h1 class="h2 text-primary mb-3">
+                    <i class="fas fa-user-plus me-2"></i>Create Your Account
+                </h1>
+                <p class="text-muted">Join StudyHub and start your academic journey with us</p>
+            </div>
 
+            <!-- Registration Form -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-form me-2 text-primary"></i>Registration Form
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+                        {% csrf_token %}
+                        
+                        <!-- Personal Information Section -->
+                        <div class="mb-4">
+                            <h6 class="text-primary mb-3">
+                                <i class="fas fa-user me-2"></i>Personal Information
+                            </h6>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="{{ EUFO.first_name.id_for_label }}" class="form-label">
+                                        <i class="fas fa-user me-1"></i>First Name *
+                                    </label>
+                                    {{ EUFO.first_name }}
+                                    <div class="invalid-feedback">
+                                        Please provide a valid first name.
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="{{ EUFO.last_name.id_for_label }}" class="form-label">
+                                        <i class="fas fa-user me-1"></i>Last Name *
+                                    </label>
+                                    {{ EUFO.last_name }}
+                                    <div class="invalid-feedback">
+                                        Please provide a valid last name.
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <label for="{{ EUFO.email.id_for_label }}" class="form-label">
+                                        <i class="fas fa-envelope me-1"></i>Email Address *
+                                    </label>
+                                    {{ EUFO.email }}
+                                    <div class="invalid-feedback">
+                                        Please provide a valid email address.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
-{% endblock body  %}
+                        <!-- Account Information Section -->
+                        <div class="mb-4">
+                            <h6 class="text-success mb-3">
+                                <i class="fas fa-key me-2"></i>Account Information
+                            </h6>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="{{ EUFO.username.id_for_label }}" class="form-label">
+                                        <i class="fas fa-at me-1"></i>Username *
+                                    </label>
+                                    {{ EUFO.username }}
+                                    <div class="form-text">Must be at least 4 characters long</div>
+                                    <div class="invalid-feedback">
+                                        Username must be at least 4 characters long.
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="{{ EUFO.password.id_for_label }}" class="form-label">
+                                        <i class="fas fa-lock me-1"></i>Password *
+                                    </label>
+                                    {{ EUFO.password }}
+                                    <div class="invalid-feedback">
+                                        Please provide a strong password.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contact Information Section -->
+                        <div class="mb-4">
+                            <h6 class="text-info mb-3">
+                                <i class="fas fa-address-book me-2"></i>Contact Information
+                            </h6>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="{{ EPFO.Phone.id_for_label }}" class="form-label">
+                                        <i class="fas fa-phone me-1"></i>Phone Number *
+                                    </label>
+                                    {{ EPFO.Phone }}
+                                    <div class="form-text">Enter your 10-digit mobile number</div>
+                                    <div class="invalid-feedback">
+                                        Please provide a valid phone number (at least 10 digits).
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="{{ EPFO.Profile_Pic.id_for_label }}" class="form-label">
+                                        <i class="fas fa-image me-1"></i>Profile Picture
+                                    </label>
+                                    {{ EPFO.Profile_Pic }}
+                                    <div class="form-text">Upload a profile picture (optional)</div>
+                                </div>
+                                <div class="col-12">
+                                    <label for="{{ EPFO.Addresh.id_for_label }}" class="form-label">
+                                        <i class="fas fa-map-marker-alt me-1"></i>Address *
+                                    </label>
+                                    {{ EPFO.Addresh }}
+                                    <div class="invalid-feedback">
+                                        Please provide your address.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Academic Information Section -->
+                        <div class="mb-4">
+                            <h6 class="text-warning mb-3">
+                                <i class="fas fa-graduation-cap me-2"></i>Academic Information
+                            </h6>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="{{ EPFO.student_id.id_for_label }}" class="form-label">
+                                        <i class="fas fa-id-card me-1"></i>Student ID
+                                    </label>
+                                    {{ EPFO.student_id }}
+                                    <div class="form-text">Your unique student identification number</div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="{{ EPFO.year.id_for_label }}" class="form-label">
+                                        <i class="fas fa-calendar me-1"></i>Academic Year
+                                    </label>
+                                    {{ EPFO.year }}
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="{{ EPFO.branch.id_for_label }}" class="form-label">
+                                        <i class="fas fa-code-branch me-1"></i>Branch
+                                    </label>
+                                    {{ EPFO.branch }}
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="{{ EPFO.class_section.id_for_label }}" class="form-label">
+                                        <i class="fas fa-users me-1"></i>Section
+                                    </label>
+                                    {{ EPFO.class_section }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="{{ EPFO.enrollment_date.id_for_label }}" class="form-label">
+                                        <i class="fas fa-calendar-plus me-1"></i>Enrollment Date *
+                                    </label>
+                                    {{ EPFO.enrollment_date }}
+                                    <div class="form-text">Select your enrollment date (cannot be in the future)</div>
+                                    <div class="invalid-feedback">
+                                        Please select a valid enrollment date.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Terms and Conditions -->
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="termsCheck" required>
+                                <label class="form-check-label" for="termsCheck">
+                                    I agree to the <a href="#" class="text-primary">Terms and Conditions</a> and 
+                                    <a href="#" class="text-primary">Privacy Policy</a> *
+                                </label>
+                                <div class="invalid-feedback">
+                                    You must agree to the terms and conditions.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-user-plus me-2"></i>Create Account
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Login Link -->
+            <div class="text-center mt-4">
+                <p class="text-muted">
+                    Already have an account? 
+                    <a href="{% url 'user_login' %}" class="text-primary text-decoration-none">
+                        <i class="fas fa-sign-in-alt me-1"></i>Login here
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Enable Bootstrap validation
+    const forms = document.querySelectorAll('.needs-validation');
+    
+    Array.from(forms).forEach(form => {
+        form.addEventListener('submit', event => {
+            if (!form.checkValidity()) {
+                event.preventDefault();
+                event.stopPropagation();
+                
+                // Focus on first invalid field
+                const firstInvalid = form.querySelector(':invalid');
+                if (firstInvalid) {
+                    firstInvalid.focus();
+                    firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            } else {
+                // Show loading state
+                const submitBtn = form.querySelector('button[type="submit"]');
+                if (submitBtn) {
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Creating Account...';
+                    submitBtn.disabled = true;
+                }
+            }
+            
+            form.classList.add('was-validated');
+        });
+    });
+    
+    // Real-time validation for username
+    const usernameField = document.querySelector('input[name="username"]');
+    if (usernameField) {
+        usernameField.addEventListener('input', function() {
+            const value = this.value.trim();
+            if (value.length < 4 && value.length > 0) {
+                this.setCustomValidity('Username must be at least 4 characters long');
+            } else {
+                this.setCustomValidity('');
+            }
+        });
+    }
+    
+    // Real-time validation for phone
+    const phoneField = document.querySelector('input[name="Phone"]');
+    if (phoneField) {
+        phoneField.addEventListener('input', function() {
+            const value = this.value.replace(/\D/g, ''); // Remove non-digits
+            if (value.length < 10 && value.length > 0) {
+                this.setCustomValidity('Phone number must be at least 10 digits');
+            } else {
+                this.setCustomValidity('');
+            }
+        });
+    }
+    
+    // Preview uploaded image
+    const fileInput = document.querySelector('input[type="file"]');
+    if (fileInput) {
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    showImagePreview(fileInput, e.target.result);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    }
+});
+
+function showImagePreview(input, imageSrc) {
+    let preview = input.parentNode.querySelector('.image-preview');
+    if (!preview) {
+        preview = document.createElement('div');
+        preview.className = 'image-preview mt-2';
+        input.parentNode.appendChild(preview);
+    }
+    
+    preview.innerHTML = `
+        <div class="d-flex align-items-center">
+            <img src="${imageSrc}" alt="Preview" class="img-thumbnail me-2" style="width: 60px; height: 60px; object-fit: cover;">
+            <div>
+                <small class="text-success d-block">
+                    <i class="fas fa-check me-1"></i>Image selected
+                </small>
+                <button type="button" class="btn btn-sm btn-outline-danger" onclick="clearImagePreview(this)">
+                    <i class="fas fa-times"></i> Remove
+                </button>
+            </div>
+        </div>
+    `;
+}
+
+function clearImagePreview(button) {
+    const preview = button.closest('.image-preview');
+    const input = preview.parentNode.querySelector('input[type="file"]');
+    input.value = '';
+    preview.remove();
+}
+</script>
+{% endblock extra_js %}

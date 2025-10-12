@@ -1,0 +1,304 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ student.get_full_name }} - Student Details{% endblock title %}
+
+{% block content %}
+<div class="container">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="{% url 'home' %}" class="text-decoration-none">
+                    <i class="fas fa-home me-1"></i>Home
+                </a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="{% url 'student_admin' %}" class="text-decoration-none">
+                    <i class="fas fa-users-cog me-1"></i>Student Admin
+                </a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">{{ student.get_full_name }}</li>
+        </ol>
+    </nav>
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h2 mb-0 text-primary">Student Details</h1>
+            <p class="text-muted mb-0">Complete information about {{ student.get_full_name }}</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="mailto:{{ student.username.email }}" class="btn btn-outline-success">
+                <i class="fas fa-envelope me-1"></i>Send Email
+            </a>
+            <a href="{% url 'student_admin' %}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left me-1"></i>Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Profile Card -->
+        <div class="col-lg-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <div class="mb-4">
+                        {% if student.Profile_Pic %}
+                            <img src="{{ student.Profile_Pic.url }}" alt="{{ student.get_full_name }}" 
+                                 class="rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover;">
+                        {% else %}
+                            <div class="student-avatar mx-auto mb-3" style="width: 150px; height: 150px; font-size: 3rem;">
+                                {{ student.username.first_name|first }}{{ student.username.last_name|first }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <h4 class="mb-1">{{ student.get_full_name }}</h4>
+                    <p class="text-muted mb-2">@{{ student.username.username }}</p>
+                    {% if student.student_id %}
+                        <p class="text-primary fw-medium mb-3">Student ID: {{ student.student_id }}</p>
+                    {% endif %}
+                    
+                    <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
+                        {% if student.year %}
+                            <span class="badge badge-year">{{ student.get_year_display }}</span>
+                        {% endif %}
+                        {% if student.branch %}
+                            <span class="badge badge-branch">{{ student.get_branch_display }}</span>
+                        {% endif %}
+                        {% if student.class_section %}
+                            <span class="badge badge-section">Section {{ student.get_class_section_display }}</span>
+                        {% endif %}
+                        <span class="badge badge-role">{{ student.get_role_display }}</span>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <a href="mailto:{{ student.username.email }}" class="btn btn-primary">
+                            <i class="fas fa-envelope me-2"></i>{{ student.username.email }}
+                        </a>
+                        <a href="tel:{{ student.Phone }}" class="btn btn-outline-primary">
+                            <i class="fas fa-phone me-2"></i>{{ student.Phone }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Details Cards -->
+        <div class="col-lg-8">
+            <!-- Personal Information -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-user me-2 text-primary"></i>Personal Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">First Name</label>
+                            <div class="fw-medium">{{ student.username.first_name|default:"Not provided" }}</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Last Name</label>
+                            <div class="fw-medium">{{ student.username.last_name|default:"Not provided" }}</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Username</label>
+                            <div class="fw-medium">{{ student.username.username }}</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Email Address</label>
+                            <div class="fw-medium">{{ student.username.email }}</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Phone Number</label>
+                            <div class="fw-medium">{{ student.Phone|default:"Not provided" }}</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Account Status</label>
+                            <div>
+                                {% if student.username.is_active %}
+                                    <span class="badge bg-success">
+                                        <i class="fas fa-check-circle me-1"></i>Active
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-danger">
+                                        <i class="fas fa-times-circle me-1"></i>Inactive
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label text-muted">Address</label>
+                            <div class="fw-medium">{{ student.Addresh|default:"Not provided" }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Academic Information -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-graduation-cap me-2 text-success"></i>Academic Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Student ID</label>
+                            <div class="fw-medium">{{ student.student_id|default:"Not assigned" }}</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Academic Year</label>
+                            <div class="fw-medium">{{ student.get_year_display|default:"Not specified" }}</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Branch</label>
+                            <div class="fw-medium">{{ student.get_branch_display|default:"Not specified" }}</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Class Section</label>
+                            <div class="fw-medium">{{ student.get_class_section_display|default:"Not assigned" }}</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Enrollment Date</label>
+                            <div class="fw-medium">
+                                {% if student.enrollment_date %}
+                                    {{ student.enrollment_date|date:"F d, Y" }}
+                                {% else %}
+                                    Not recorded
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Role</label>
+                            <div class="fw-medium">{{ student.get_role_display }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Information -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-cog me-2 text-info"></i>Account Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Date Joined</label>
+                            <div class="fw-medium">{{ student.username.date_joined|date:"F d, Y" }}</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Last Login</label>
+                            <div class="fw-medium">
+                                {% if student.username.last_login %}
+                                    {{ student.username.last_login|date:"F d, Y g:i A" }}
+                                {% else %}
+                                    Never logged in
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Account Type</label>
+                            <div class="fw-medium">
+                                {% if student.username.is_superuser %}
+                                    <span class="badge bg-danger">Superuser</span>
+                                {% elif student.username.is_staff %}
+                                    <span class="badge bg-warning">Staff</span>
+                                {% else %}
+                                    <span class="badge bg-primary">Regular User</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted">Email Verified</label>
+                            <div class="fw-medium">
+                                {% if student.username.email %}
+                                    <span class="badge bg-success">
+                                        <i class="fas fa-check-circle me-1"></i>Verified
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-warning">
+                                        <i class="fas fa-exclamation-triangle me-1"></i>Pending
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-bolt me-2 text-warning"></i>Quick Actions
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="mailto:{{ student.username.email }}" class="btn btn-outline-primary">
+                            <i class="fas fa-envelope me-1"></i>Send Email
+                        </a>
+                        <a href="tel:{{ student.Phone }}" class="btn btn-outline-success">
+                            <i class="fas fa-phone me-1"></i>Call Student
+                        </a>
+                        <button class="btn btn-outline-info" onclick="printProfile()">
+                            <i class="fas fa-print me-1"></i>Print Profile
+                        </button>
+                        <button class="btn btn-outline-secondary" onclick="exportProfile()">
+                            <i class="fas fa-download me-1"></i>Export Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
+
+{% block extra_js %}
+<script>
+function printProfile() {
+    window.print();
+}
+
+function exportProfile() {
+    const studentData = {
+        personal: {
+            name: "{{ student.get_full_name }}",
+            username: "{{ student.username.username }}",
+            email: "{{ student.username.email }}",
+            phone: "{{ student.Phone }}",
+            address: "{{ student.Addresh }}"
+        },
+        academic: {
+            student_id: "{{ student.student_id }}",
+            year: "{{ student.get_year_display }}",
+            branch: "{{ student.get_branch_display }}",
+            section: "{{ student.get_class_section_display }}",
+            enrollment_date: "{{ student.enrollment_date|date:'Y-m-d' }}"
+        },
+        account: {
+            date_joined: "{{ student.username.date_joined|date:'Y-m-d' }}",
+            last_login: "{{ student.username.last_login|date:'Y-m-d H:i:s' }}",
+            is_active: {{ student.username.is_active|yesno:"true,false" }}
+        }
+    };
+    
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(studentData, null, 2));
+    const downloadElement = document.createElement('a');
+    downloadElement.setAttribute("href", dataStr);
+    downloadElement.setAttribute("download", "student_{{ student.username.username }}.json");
+    downloadElement.click();
+    
+    showToast('Student data exported successfully!', 'success');
+}
+</script>
+{% endblock extra_js %}

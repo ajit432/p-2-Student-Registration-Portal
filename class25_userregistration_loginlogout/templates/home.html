@@ -1,21 +1,324 @@
 {% extends "base.html" %}
+{% load static %}
 
-{% block title %} Home | User {% endblock title %}
+{% block title %}Home - StudyHub{% endblock title %}
 
-{% block css %}../static/css/home.css{% endblock css %}
-
-{% block body  %}
-<!-- <link rel="stylesheet" href="../static/css/home.css"> -->
-
-<center>
+{% block content %}
+<div class="container">
     {% if UO %}
-    <h1>Welcome To First name: {{UO.first_name}}</h1>
-    <h2>Your Phone Number Is: {{PO.Phone}}</h2>
-    <h2>Your Addresh is: {{PO.Addresh}}</h2>
-    <!-- <h2>Your Username is: {{PO.username.username}}</h2> -->
+        <!-- Welcome Section for Logged In Users -->
+        <div class="hero-section text-center">
+            <div class="hero-content">
+                <h1 class="display-4 fw-bold mb-3">
+                    Welcome back, {{ UO.first_name }}!
+                </h1>
+                <p class="lead mb-4">
+                    Ready to continue your academic journey with StudyHub?
+                </p>
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    {% if PO.is_student_admin %}
+                        <a href="{% url 'student_admin' %}" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-users-cog me-2"></i>Student Admin
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- User Information Cards -->
+        <div class="row g-4 mb-5 animate-on-scroll">
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-user me-2 text-primary"></i>Personal Information
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <div class="d-flex align-items-center mb-3">
+                                    {% if PO.Profile_Pic %}
+                                        <img src="{{ PO.Profile_Pic.url }}" alt="Profile" 
+                                             class="rounded-circle me-3" style="width: 80px; height: 80px; object-fit: cover;">
+                                    {% else %}
+                                        <div class="avatar-placeholder me-3" style="width: 80px; height: 80px; font-size: 1.5rem;">
+                                            {{ UO.first_name|first }}{{ UO.last_name|first }}
+                                        </div>
+                                    {% endif %}
+                                    <div>
+                                        <h6 class="mb-1">{{ UO.first_name }} {{ UO.last_name }}</h6>
+                                        <p class="text-muted mb-0">@{{ UO.username }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label text-muted">Email</label>
+                                <div class="fw-medium">{{ UO.email }}</div>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label text-muted">Phone</label>
+                                <div class="fw-medium">{{ PO.Phone|default:"Not provided" }}</div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label text-muted">Address</label>
+                                <div class="fw-medium">{{ PO.Addresh|default:"Not provided" }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-graduation-cap me-2 text-success"></i>Academic Details
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <label class="form-label text-muted">Student ID</label>
+                                <div class="fw-medium">{{ PO.student_id|default:"Not assigned" }}</div>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label text-muted">Role</label>
+                                <div>
+                                    <span class="badge badge-role">{{ PO.get_role_display }}</span>
+                                </div>
+                            </div>
+                            {% if PO.year %}
+                            <div class="col-sm-6">
+                                <label class="form-label text-muted">Year</label>
+                                <div>
+                                    <span class="badge badge-year">{{ PO.get_year_display }}</span>
+                                </div>
+                            </div>
+                            {% endif %}
+                            {% if PO.branch %}
+                            <div class="col-sm-6">
+                                <label class="form-label text-muted">Branch</label>
+                                <div>
+                                    <span class="badge badge-branch">{{ PO.get_branch_display }}</span>
+                                </div>
+                            </div>
+                            {% endif %}
+                            {% if PO.class_section %}
+                            <div class="col-sm-6">
+                                <label class="form-label text-muted">Section</label>
+                                <div>
+                                    <span class="badge badge-section">Section {{ PO.get_class_section_display }}</span>
+                                </div>
+                            </div>
+                            {% endif %}
+                            {% if PO.enrollment_date %}
+                            <div class="col-12">
+                                <label class="form-label text-muted">Enrollment Date</label>
+                                <div class="fw-medium">{{ PO.enrollment_date|date:"F d, Y" }}</div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card animate-on-scroll">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-bolt me-2 text-warning"></i>Quick Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-4 col-sm-6">
+                        <a href="{% url 'Change_password' %}" class="btn btn-outline-secondary w-100 py-3">
+                            <i class="fas fa-key d-block mb-2 fs-4"></i>
+                            <div>Change Password</div>
+                        </a>
+                    </div>
+                    {% if PO.is_student_admin %}
+                    <div class="col-md-4 col-sm-6">
+                        <a href="{% url 'student_admin' %}" class="btn btn-outline-success w-100 py-3">
+                            <i class="fas fa-users-cog d-block mb-2 fs-4"></i>
+                            <div>Student Admin</div>
+                        </a>
+                    </div>
+                    {% endif %}
+                    <div class="col-md-4 col-sm-6">
+                        <a href="{% url 'user_logout' %}" class="btn btn-outline-danger w-100 py-3">
+                            <i class="fas fa-sign-out-alt d-block mb-2 fs-4"></i>
+                            <div>Logout</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
 
     {% else %}
-    <h1>Welcome To Home Page</h1>
+        <!-- Welcome Section for Guest Users -->
+        <div class="hero-section text-center">
+            <div class="hero-content">
+                <h1 class="display-3 fw-bold mb-4">
+                    Welcome to StudyHub
+                </h1>
+                <p class="lead mb-5">
+                    The modern student management system designed for excellence.<br>
+                    Join thousands of students and administrators in streamlining academic processes.
+                </p>
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <a href="{% url 'user_register' %}" class="btn btn-light btn-lg">
+                        <i class="fas fa-user-plus me-2"></i>Register Now
+                    </a>
+                    <a href="{% url 'user_login' %}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-sign-in-alt me-2"></i>Login
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="row g-4 mb-5 animate-on-scroll">
+            <div class="col-md-4">
+                <div class="stats-card text-center h-100">
+                    <div class="text-primary mb-3">
+                        <i class="fas fa-users fs-1"></i>
+                    </div>
+                    <h4 class="mb-3">Student Management</h4>
+                    <p class="text-muted mb-0">
+                        Comprehensive student information system with advanced filtering and search capabilities.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stats-card text-center h-100">
+                    <div class="text-success mb-3">
+                        <i class="fas fa-chart-bar fs-1"></i>
+                    </div>
+                    <h4 class="mb-3">Analytics Dashboard</h4>
+                    <p class="text-muted mb-0">
+                        Real-time analytics and insights with beautiful charts and comprehensive reports.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stats-card text-center h-100">
+                    <div class="text-info mb-3">
+                        <i class="fas fa-shield-alt fs-1"></i>
+                    </div>
+                    <h4 class="mb-3">Secure & Reliable</h4>
+                    <p class="text-muted mb-0">
+                        Built with security in mind, featuring role-based access and data protection.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Getting Started Section -->
+        <div class="card animate-on-scroll">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-rocket me-2 text-warning"></i>Getting Started
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="d-flex">
+                            <div class="me-3">
+                                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" 
+                                     style="width: 40px; height: 40px;">
+                                    1
+                                </div>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">Create Your Account</h6>
+                                <p class="text-muted mb-0">Sign up with your academic details and get instant access to the platform.</p>
+                                <a href="{% url 'user_register' %}" class="btn btn-sm btn-outline-primary mt-2">
+                                    Register Now <i class="fas fa-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex">
+                            <div class="me-3">
+                                <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center" 
+                                     style="width: 40px; height: 40px;">
+                                    2
+                                </div>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">Complete Your Profile</h6>
+                                <p class="text-muted mb-0">Add your academic information, contact details, and profile picture.</p>
+                                <button class="btn btn-sm btn-outline-success mt-2" disabled>
+                                    Coming Soon <i class="fas fa-clock ms-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Options Section -->
+        <div class="row g-4 mt-4 animate-on-scroll">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-sign-in-alt text-primary mb-3 fs-1"></i>
+                        <h5 class="mb-3">Regular Login</h5>
+                        <p class="text-muted mb-4">Login with your username and password for quick access.</p>
+                        <a href="{% url 'user_login' %}" class="btn btn-primary">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-mobile-alt text-success mb-3 fs-1"></i>
+                        <h5 class="mb-3">OTP Login</h5>
+                        <p class="text-muted mb-4">Secure login using One-Time Password sent to your registered email.</p>
+                        <a href="{% url 'login_with_otp' %}" class="btn btn-success">
+                            <i class="fas fa-key me-2"></i>Login with OTP
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
     {% endif %}
-</center>
-{% endblock body  %}
+</div>
+{% endblock content %}
+
+{% block extra_js %}
+<script>
+// Add some interactivity for guest users
+document.addEventListener('DOMContentLoaded', function() {
+    // Animate stats cards on scroll
+    const cards = document.querySelectorAll('.stats-card');
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.style.transform = 'translateY(0)';
+                    entry.target.style.opacity = '1';
+                }, index * 100);
+                observer.unobserve(entry.target);
+            }
+        });
+    });
+    
+    cards.forEach(card => {
+        card.style.transform = 'translateY(20px)';
+        card.style.opacity = '0';
+        card.style.transition = 'all 0.5s ease';
+        observer.observe(card);
+    });
+});
+</script>
+{% endblock extra_js %}

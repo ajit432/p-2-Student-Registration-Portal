@@ -1,25 +1,250 @@
 {% extends "base.html" %}
+{% load static %}
 
-{% block title %} Login | User {% endblock title %}
+{% block title %}Login - StudyHub{% endblock title %}
 
-{% block css %}../static/css/login.css{% endblock css %}
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-7">
+            <!-- Header -->
+            <div class="text-center mb-5">
+                <h1 class="h2 text-primary mb-3">
+                    <i class="fas fa-sign-in-alt me-2"></i>Welcome Back
+                </h1>
+                <p class="text-muted">Sign in to your StudyHub account</p>
+            </div>
 
-{% block body  %}
- <center>
-    <h1>Welcome To User Register  Page</h1>
-    <form  method="post" enctype="multipart/form-data">
-    {%csrf_token  %}
-     <label for="">Username</label>
-     <input type="text" name="username" placeholder="Pleas Enter Your Username"><br><br>
+            <!-- Login Form -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0 text-center">
+                        <i class="fas fa-user-circle me-2 text-primary"></i>Login to Your Account
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" class="needs-validation" novalidate>
+                        {% csrf_token %}
+                        
+                        <div class="mb-3">
+                            <label for="username" class="form-label">
+                                <i class="fas fa-user me-1"></i>Username
+                            </label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="username" 
+                                   name="username" 
+                                   placeholder="Enter your username"
+                                   required>
+                            <div class="invalid-feedback">
+                                Please enter your username.
+                            </div>
+                        </div>
 
-     <label for="">Password</label>
-     <input type="text" name="Password" placeholder="Pleas Enter Your Password"><br><br>
-     
-     <a href="{% url 'getusername' %}">Forget Password</a><br>
-     <a href="{% url 'login_with_otp' %}">Login With OTP</a><br>
-    <input type="submit" value="Register">
-    </form>    
-</center>
+                        <div class="mb-4">
+                            <label for="password" class="form-label">
+                                <i class="fas fa-lock me-1"></i>Password
+                            </label>
+                            <div class="position-relative">
+                                <input type="password" 
+                                       class="form-control" 
+                                       id="password" 
+                                       name="Password" 
+                                       placeholder="Enter your password"
+                                       required>
+                                <button type="button" 
+                                        class="btn btn-outline-secondary position-absolute top-0 end-0 h-100" 
+                                        id="togglePassword"
+                                        style="border-top-left-radius: 0; border-bottom-left-radius: 0;">
+                                    <i class="fas fa-eye" id="toggleIcon"></i>
+                                </button>
+                            </div>
+                            <div class="invalid-feedback">
+                                Please enter your password.
+                            </div>
+                        </div>
 
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="rememberMe">
+                                <label class="form-check-label" for="rememberMe">
+                                    Remember me
+                                </label>
+                            </div>
+                        </div>
 
-{% endblock body  %}
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-sign-in-alt me-2"></i>Login
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Alternative Login Options -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h6 class="mb-0 text-center text-muted">Alternative Login Options</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row g-2">
+                        <div class="col-12">
+                            <a href="{% url 'login_with_otp' %}" class="btn btn-outline-success w-100">
+                                <i class="fas fa-mobile-alt me-2"></i>Login with OTP
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Help Links -->
+            <div class="card mt-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a href="{% url 'getusername' %}" class="text-primary text-decoration-none">
+                            <i class="fas fa-key me-1"></i>Forgot Password?
+                        </a>
+                        <a href="{% url 'user_register' %}" class="text-success text-decoration-none">
+                            <i class="fas fa-user-plus me-1"></i>Create Account
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Preview -->
+            <div class="mt-5">
+                <div class="text-center mb-4">
+                    <h5 class="text-muted">Why Choose StudyHub?</h5>
+                </div>
+                <div class="row g-3">
+                    <div class="col-4">
+                        <div class="text-center">
+                            <div class="text-primary mb-2">
+                                <i class="fas fa-shield-alt fs-3"></i>
+                            </div>
+                            <small class="text-muted">Secure</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="text-center">
+                            <div class="text-success mb-2">
+                                <i class="fas fa-chart-line fs-3"></i>
+                            </div>
+                            <small class="text-muted">Analytics</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="text-center">
+                            <div class="text-info mb-2">
+                                <i class="fas fa-mobile-alt fs-3"></i>
+                            </div>
+                            <small class="text-muted">Mobile Ready</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Password toggle functionality
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordField = document.getElementById('password');
+    const toggleIcon = document.getElementById('toggleIcon');
+    
+    if (togglePassword && passwordField && toggleIcon) {
+        togglePassword.addEventListener('click', function() {
+            const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordField.setAttribute('type', type);
+            
+            // Toggle icon
+            if (type === 'text') {
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        });
+    }
+    
+    // Form validation
+    const form = document.querySelector('.needs-validation');
+    if (form) {
+        form.addEventListener('submit', function(event) {
+            if (!form.checkValidity()) {
+                event.preventDefault();
+                event.stopPropagation();
+                
+                // Focus on first invalid field
+                const firstInvalid = form.querySelector(':invalid');
+                if (firstInvalid) {
+                    firstInvalid.focus();
+                }
+            } else {
+                // Show loading state
+                const submitBtn = form.querySelector('button[type="submit"]');
+                if (submitBtn) {
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Signing In...';
+                    submitBtn.disabled = true;
+                }
+            }
+            
+            form.classList.add('was-validated');
+        });
+    }
+    
+    // Remember me functionality
+    const rememberMeCheckbox = document.getElementById('rememberMe');
+    const usernameField = document.getElementById('username');
+    
+    // Load saved username if remember me was checked
+    const savedUsername = localStorage.getItem('rememberedUsername');
+    if (savedUsername && usernameField) {
+        usernameField.value = savedUsername;
+        if (rememberMeCheckbox) {
+            rememberMeCheckbox.checked = true;
+        }
+    }
+    
+    // Save username when form is submitted with remember me checked
+    if (form && rememberMeCheckbox && usernameField) {
+        form.addEventListener('submit', function() {
+            if (rememberMeCheckbox.checked) {
+                localStorage.setItem('rememberedUsername', usernameField.value);
+            } else {
+                localStorage.removeItem('rememberedUsername');
+            }
+        });
+    }
+    
+    // Add enter key support for form submission
+    const inputs = form.querySelectorAll('input');
+    inputs.forEach(input => {
+        input.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                form.querySelector('button[type="submit"]').click();
+            }
+        });
+    });
+    
+    // Add animation to features
+    const features = document.querySelectorAll('.col-4');
+    features.forEach((feature, index) => {
+        feature.style.opacity = '0';
+        feature.style.transform = 'translateY(20px)';
+        setTimeout(() => {
+            feature.style.transition = 'all 0.5s ease';
+            feature.style.opacity = '1';
+            feature.style.transform = 'translateY(0)';
+        }, 1000 + (index * 200));
+    });
+});
+</script>
+{% endblock extra_js %}

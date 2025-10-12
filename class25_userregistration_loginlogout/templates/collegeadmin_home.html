@@ -1,0 +1,386 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Admin Dashboard - StudyHub{% endblock title %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h2 text-primary mb-2">
+                        <i class="fas fa-tachometer-alt me-2"></i>College Admin Dashboard
+                    </h1>
+                    <p class="text-muted">Manage and monitor student data</p>
+                </div>
+                <div>
+                    <a href="{% url 'collegeadmin_register' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-user-plus me-1"></i>Add New Admin
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                Total Students
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ stats.total_students }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-users fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Total Branches
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ stats.total_branches }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-code-branch fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                Total Years
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ stats.total_years }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-calendar fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                New This Month
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{ stats.new_this_month }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-user-plus fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter and Search Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="fas fa-filter me-2"></i>Filter & Search Students
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <form method="get" class="row g-3">
+                        <div class="col-md-3">
+                            <label for="{{ filter_form.year.id_for_label }}" class="form-label">Academic Year</label>
+                            {{ filter_form.year }}
+                        </div>
+                        <div class="col-md-3">
+                            <label for="{{ filter_form.branch.id_for_label }}" class="form-label">Branch</label>
+                            {{ filter_form.branch }}
+                        </div>
+                        <div class="col-md-3">
+                            <label for="{{ filter_form.class_section.id_for_label }}" class="form-label">Section</label>
+                            {{ filter_form.class_section }}
+                        </div>
+                        <div class="col-md-3">
+                            <label for="{{ filter_form.search.id_for_label }}" class="form-label">Search</label>
+                            {{ filter_form.search }}
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-search me-1"></i>Apply Filters
+                            </button>
+                            <a href="{% url 'collegeadmin_home' %}" class="btn btn-outline-secondary">
+                                <i class="fas fa-times me-1"></i>Clear Filters
+                            </a>
+                            <span class="ms-3 text-muted">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Showing {{ total_filtered }} students
+                            </span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Students Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="fas fa-list me-2"></i>Student Records
+                    </h6>
+                </div>
+                <div class="card-body">
+                    {% if students %}
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>Student ID</th>
+                                        <th>Name</th>
+                                        <th>Username</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Year</th>
+                                        <th>Branch</th>
+                                        <th>Section</th>
+                                        <th>Enrollment Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for student in students %}
+                                    <tr>
+                                        <td>
+                                            {% if student.student_id %}
+                                                <span class="badge bg-primary">{{ student.student_id }}</span>
+                                            {% else %}
+                                                <span class="text-muted">Not assigned</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                {% if student.Profile_Pic %}
+                                                    <img src="{{ student.Profile_Pic.url }}" alt="Profile" class="rounded-circle me-2" style="width: 30px; height: 30px; object-fit: cover;">
+                                                {% else %}
+                                                    <div class="bg-secondary rounded-circle me-2 d-flex align-items-center justify-content-center" style="width: 30px; height: 30px;">
+                                                        <i class="fas fa-user text-white"></i>
+                                                    </div>
+                                                {% endif %}
+                                                <div>
+                                                    <div class="fw-bold">{{ student.get_full_name }}</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>{{ student.username.username }}</td>
+                                        <td>{{ student.username.email }}</td>
+                                        <td>{{ student.Phone }}</td>
+                                        <td>
+                                            {% if student.year %}
+                                                <span class="badge bg-info">{{ student.get_year_display }}</span>
+                                            {% else %}
+                                                <span class="text-muted">Not specified</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            {% if student.branch %}
+                                                <span class="badge bg-success">{{ student.get_branch_display }}</span>
+                                            {% else %}
+                                                <span class="text-muted">Not specified</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            {% if student.class_section %}
+                                                <span class="badge bg-warning">{{ student.get_class_section_display }}</span>
+                                            {% else %}
+                                                <span class="text-muted">Not specified</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            {% if student.enrollment_date %}
+                                                {{ student.enrollment_date|date:"M d, Y" }}
+                                            {% else %}
+                                                <span class="text-muted">Not available</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <div class="btn-group" role="group">
+                                                <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#studentModal{{ student.id }}">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <a href="mailto:{{ student.username.email }}" class="btn btn-sm btn-outline-success">
+                                                    <i class="fas fa-envelope"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Pagination -->
+                        {% if students.has_other_pages %}
+                        <nav aria-label="Students pagination">
+                            <ul class="pagination justify-content-center">
+                                {% if students.has_previous %}
+                                    <li class="page-item">
+                                        <a class="page-link" href="?page=1{% if request.GET.year %}&year={{ request.GET.year }}{% endif %}{% if request.GET.branch %}&branch={{ request.GET.branch }}{% endif %}{% if request.GET.class_section %}&class_section={{ request.GET.class_section }}{% endif %}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}">First</a>
+                                    </li>
+                                    <li class="page-item">
+                                        <a class="page-link" href="?page={{ students.previous_page_number }}{% if request.GET.year %}&year={{ request.GET.year }}{% endif %}{% if request.GET.branch %}&branch={{ request.GET.branch }}{% endif %}{% if request.GET.class_section %}&class_section={{ request.GET.class_section }}{% endif %}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}">Previous</a>
+                                    </li>
+                                {% endif %}
+
+                                <li class="page-item active">
+                                    <span class="page-link">
+                                        Page {{ students.number }} of {{ students.paginator.num_pages }}
+                                    </span>
+                                </li>
+
+                                {% if students.has_next %}
+                                    <li class="page-item">
+                                        <a class="page-link" href="?page={{ students.next_page_number }}{% if request.GET.year %}&year={{ request.GET.year }}{% endif %}{% if request.GET.branch %}&branch={{ request.GET.branch }}{% endif %}{% if request.GET.class_section %}&class_section={{ request.GET.class_section }}{% endif %}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}">Next</a>
+                                    </li>
+                                    <li class="page-item">
+                                        <a class="page-link" href="?page={{ students.paginator.num_pages }}{% if request.GET.year %}&year={{ request.GET.year }}{% endif %}{% if request.GET.branch %}&branch={{ request.GET.branch }}{% endif %}{% if request.GET.class_section %}&class_section={{ request.GET.class_section }}{% endif %}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}">Last</a>
+                                    </li>
+                                {% endif %}
+                            </ul>
+                        </nav>
+                        {% endif %}
+                    {% else %}
+                        <div class="text-center py-5">
+                            <i class="fas fa-users fa-3x text-muted mb-3"></i>
+                            <h5 class="text-muted">No students found</h5>
+                            <p class="text-muted">Try adjusting your filters or check back later.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Student Detail Modals -->
+{% for student in students %}
+<div class="modal fade" id="studentModal{{ student.id }}" tabindex="-1" aria-labelledby="studentModalLabel{{ student.id }}" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="studentModalLabel{{ student.id }}">
+                    <i class="fas fa-user me-2"></i>Student Details
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-4 text-center">
+                        {% if student.Profile_Pic %}
+                            <img src="{{ student.Profile_Pic.url }}" alt="Profile" class="img-fluid rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover;">
+                        {% else %}
+                            <div class="bg-secondary rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 150px; height: 150px;">
+                                <i class="fas fa-user fa-3x text-white"></i>
+                            </div>
+                        {% endif %}
+                        <h5>{{ student.get_full_name }}</h5>
+                        <p class="text-muted">{{ student.username.username }}</p>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="row">
+                            <div class="col-sm-6 mb-3">
+                                <strong>Student ID:</strong><br>
+                                <span class="text-muted">{{ student.student_id|default:"Not assigned" }}</span>
+                            </div>
+                            <div class="col-sm-6 mb-3">
+                                <strong>Email:</strong><br>
+                                <span class="text-muted">{{ student.username.email }}</span>
+                            </div>
+                            <div class="col-sm-6 mb-3">
+                                <strong>Phone:</strong><br>
+                                <span class="text-muted">{{ student.Phone }}</span>
+                            </div>
+                            <div class="col-sm-6 mb-3">
+                                <strong>Address:</strong><br>
+                                <span class="text-muted">{{ student.Addresh }}</span>
+                            </div>
+                            <div class="col-sm-6 mb-3">
+                                <strong>Academic Year:</strong><br>
+                                <span class="text-muted">{{ student.get_year_display|default:"Not specified" }}</span>
+                            </div>
+                            <div class="col-sm-6 mb-3">
+                                <strong>Branch:</strong><br>
+                                <span class="text-muted">{{ student.get_branch_display|default:"Not specified" }}</span>
+                            </div>
+                            <div class="col-sm-6 mb-3">
+                                <strong>Section:</strong><br>
+                                <span class="text-muted">{{ student.get_class_section_display|default:"Not specified" }}</span>
+                            </div>
+                            <div class="col-sm-6 mb-3">
+                                <strong>Enrollment Date:</strong><br>
+                                <span class="text-muted">{{ student.enrollment_date|date:"M d, Y"|default:"Not available" }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <a href="mailto:{{ student.username.email }}" class="btn btn-primary">
+                    <i class="fas fa-envelope me-1"></i>Send Email
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endfor %}
+{% endblock content %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Auto-submit form on filter change
+    const filterSelects = document.querySelectorAll('select[name="year"], select[name="branch"], select[name="class_section"]');
+    filterSelects.forEach(select => {
+        select.addEventListener('change', function() {
+            this.form.submit();
+        });
+    });
+    
+    // Search input with debounce
+    const searchInput = document.querySelector('input[name="search"]');
+    if (searchInput) {
+        let searchTimeout;
+        searchInput.addEventListener('input', function() {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                this.form.submit();
+            }, 500);
+        });
+    }
+});
+</script>
+{% endblock extra_js %}

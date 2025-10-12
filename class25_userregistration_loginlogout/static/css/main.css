@@ -1,0 +1,1045 @@
+/* Professional Student Management System CSS */
+
+:root {
+    /* Light Theme Variables */
+    --primary-color: #2563eb;
+    --secondary-color: #64748b;
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+    --info-color: #3b82f6;
+    
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --bg-tertiary: #f1f5f9;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+    
+    --border-color: #e2e8f0;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark Theme Variables */
+[data-theme="dark"] {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-tertiary: #334155;
+    --text-primary: #f1f5f9;
+    --text-secondary: #e2e8f0;
+    --text-muted: #cbd5e1;
+    
+    --border-color: #475569;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+}
+
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    transition: var(--transition);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navigation Styles */
+.navbar-custom {
+    background-color: var(--bg-primary) !important;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    backdrop-filter: blur(10px);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: var(--text-primary) !important;
+    font-size: 1.5rem;
+}
+
+.nav-link {
+    color: var(--text-secondary) !important;
+    font-weight: 500;
+    padding: 0.5rem 1rem !important;
+    border-radius: 0.5rem;
+    transition: var(--transition);
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--primary-color) !important;
+    background-color: var(--bg-tertiary);
+}
+
+.dropdown-menu {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-lg);
+    border-radius: 0.75rem;
+}
+
+.dropdown-item {
+    color: var(--text-primary);
+    padding: 0.75rem 1rem;
+    transition: var(--transition);
+}
+
+.dropdown-item:hover {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+/* User Avatar */
+.user-avatar img {
+    border: 2px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.avatar-placeholder {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, var(--primary-color), var(--info-color));
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 2rem 0;
+}
+
+/* Cards and Containers */
+.card {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.card-header {
+    background-color: var(--bg-tertiary);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1.5rem;
+    font-weight: 600;
+    border-radius: 1rem 1rem 0 0 !important;
+}
+
+.card-body {
+    padding: 2rem;
+}
+
+/* Forms */
+.form-control, .form-select {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    transition: var(--transition);
+    font-size: 0.95rem;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: var(--bg-primary);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgb(37 99 235 / 0.1);
+    color: var(--text-primary);
+}
+
+.form-label {
+    color: var(--text-primary);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), #1d4ed8);
+    border: none;
+    border-radius: 0.75rem;
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+    transition: var(--transition);
+    text-transform: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-radius: 0.75rem;
+    padding: 0.75rem 2rem;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.btn-secondary:hover {
+    background-color: var(--border-color);
+    color: var(--text-primary);
+    transform: translateY(-1px);
+}
+
+.btn-outline-secondary {
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    background-color: transparent;
+}
+
+.btn-outline-secondary:hover {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+/* Tables */
+.table {
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.table th {
+    background-color: var(--bg-tertiary);
+    border-bottom: 1px solid var(--border-color);
+    font-weight: 600;
+    padding: 1rem;
+    color: var(--text-primary);
+}
+
+.table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: var(--bg-secondary);
+}
+
+/* Alerts */
+.alert {
+    border: none;
+    border-radius: 0.75rem;
+    padding: 1rem 1.5rem;
+    font-weight: 500;
+}
+
+.alert-success {
+    background-color: rgb(16 185 129 / 0.1);
+    color: var(--success-color);
+    border: 1px solid rgb(16 185 129 / 0.2);
+}
+
+.alert-danger {
+    background-color: rgb(239 68 68 / 0.1);
+    color: var(--danger-color);
+    border: 1px solid rgb(239 68 68 / 0.2);
+}
+
+.alert-warning {
+    background-color: rgb(245 158 11 / 0.1);
+    color: var(--warning-color);
+    border: 1px solid rgb(245 158 11 / 0.2);
+}
+
+.alert-info {
+    background-color: rgb(59 130 246 / 0.1);
+    color: var(--info-color);
+    border: 1px solid rgb(59 130 246 / 0.2);
+}
+
+/* Footer */
+.footer {
+    background-color: var(--bg-primary);
+    border-top: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, var(--primary-color), #1d4ed8);
+    color: white;
+    padding: 4rem 0;
+    border-radius: 1.5rem;
+    margin: 2rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    opacity: 0.3;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Stats Cards */
+.stats-card {
+    background: linear-gradient(135deg, var(--bg-primary), var(--bg-tertiary));
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    padding: 2rem;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.stats-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.stats-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.stats-label {
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.875rem;
+    letter-spacing: 0.05em;
+}
+
+/* Filter Section */
+.filter-section {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Student Grid */
+.student-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.student-card {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.student-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(135deg, var(--primary-color), var(--info-color));
+}
+
+.student-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.student-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-color), var(--info-color));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid var(--border-color);
+    border-top: 3px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-content {
+        padding: 1rem 0;
+    }
+    
+    .card-body {
+        padding: 1.5rem;
+    }
+    
+    .hero-section {
+        padding: 3rem 0;
+        margin: 1rem 0;
+    }
+    
+    .stats-number {
+        font-size: 2rem;
+    }
+    
+    .student-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .filter-section {
+        padding: 1rem;
+    }
+    
+    .navbar-brand {
+        font-size: 1.25rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .container {
+        padding: 0 1rem;
+    }
+    
+    .btn-primary, .btn-secondary {
+        padding: 0.5rem 1.5rem;
+        font-size: 0.9rem;
+    }
+    
+    .hero-section {
+        padding: 2rem 0;
+        border-radius: 1rem;
+    }
+    
+    .card {
+        border-radius: 0.75rem;
+    }
+}
+
+/* Dark mode specific adjustments */
+[data-theme="dark"] .table {
+    --bs-table-bg: var(--bg-primary);
+}
+
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+    background-color: var(--bg-secondary);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .form-control::placeholder {
+    color: var(--text-muted);
+    opacity: 0.8;
+}
+
+[data-theme="dark"] .dropdown-menu {
+    background-color: var(--bg-secondary);
+    border-color: var(--border-color);
+}
+
+/* Enhanced dark theme text visibility */
+[data-theme="dark"] .card-header h5,
+[data-theme="dark"] .card-header h6 {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .card-body .form-label,
+[data-theme="dark"] .form-label {
+    color: var(--text-secondary) !important;
+    font-weight: 500;
+}
+
+[data-theme="dark"] .card-body .fw-medium,
+[data-theme="dark"] .fw-medium {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .card-body .text-muted,
+[data-theme="dark"] .text-muted {
+    color: var(--text-muted) !important;
+}
+
+/* Specific fixes for card content visibility */
+[data-theme="dark"] .card-body div,
+[data-theme="dark"] .card-body span,
+[data-theme="dark"] .card-body p {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .card-body label {
+    color: var(--text-secondary) !important;
+}
+
+/* Force white text for all card content in dark mode */
+[data-theme="dark"] .card .col-12 div,
+[data-theme="dark"] .card .col-sm-6 div,
+[data-theme="dark"] .card .row .col-12 div,
+[data-theme="dark"] .card .row .col-sm-6 div {
+    color: var(--text-primary) !important;
+}
+
+/* FORCE WHITE TEXT FOR ALL CARD CONTENT IN DARK MODE */
+[data-theme="dark"] .card-body *:not(.badge):not(.btn) {
+    color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .card-body {
+    color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .card-body div {
+    color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .card-body span {
+    color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .card-body p {
+    color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .card-body h1,
+[data-theme="dark"] .card-body h2,
+[data-theme="dark"] .card-body h3,
+[data-theme="dark"] .card-body h4,
+[data-theme="dark"] .card-body h5,
+[data-theme="dark"] .card-body h6 {
+    color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .card-body .form-label,
+[data-theme="dark"] .card-body label {
+    color: #e2e8f0 !important;
+}
+
+[data-theme="dark"] .card-body .text-muted {
+    color: #cbd5e1 !important;
+}
+
+/* Specific targeting for user information display */
+[data-theme="dark"] .card-body h6 {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .card-body p {
+    color: var(--text-secondary) !important;
+}
+
+/* Override any Bootstrap default text colors in dark mode */
+[data-theme="dark"] .card .mb-1,
+[data-theme="dark"] .card .mb-0,
+[data-theme="dark"] .card .fw-medium {
+    color: var(--text-primary) !important;
+}
+
+/* Specific fixes for user profile information */
+[data-theme="dark"] .card-body .d-flex h6,
+[data-theme="dark"] .card-body .d-flex p {
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .card-body .mb-0 {
+    color: var(--text-secondary) !important;
+}
+
+/* Username display fix */
+[data-theme="dark"] .card-body p.text-muted {
+    color: var(--text-muted) !important;
+}
+
+/* Email, phone, address display fixes */
+[data-theme="dark"] .card-body .col-sm-6 .fw-medium,
+[data-theme="dark"] .card-body .col-12 .fw-medium {
+    color: var(--text-primary) !important;
+}
+
+/* MAXIMUM FORCE - WHITE TEXT FOR ALL CARD ELEMENTS */
+[data-theme="dark"] .card-body,
+[data-theme="dark"] .card-body *,
+[data-theme="dark"] .card-body .row,
+[data-theme="dark"] .card-body .row *,
+[data-theme="dark"] .card-body .col-12,
+[data-theme="dark"] .card-body .col-12 *,
+[data-theme="dark"] .card-body .col-sm-6,
+[data-theme="dark"] .card-body .col-sm-6 *,
+[data-theme="dark"] .card-body .d-flex,
+[data-theme="dark"] .card-body .d-flex *,
+[data-theme="dark"] .card-body .fw-medium {
+    color: #ffffff !important;
+}
+
+/* Keep labels slightly dimmed but still visible */
+[data-theme="dark"] .card-body .form-label,
+[data-theme="dark"] .card-body label {
+    color: #e2e8f0 !important;
+}
+
+/* Keep text-muted elements visible but dimmed */
+[data-theme="dark"] .card-body .text-muted,
+[data-theme="dark"] .card-body p.text-muted {
+    color: #cbd5e1 !important;
+}
+
+/* Preserve badge colors */
+[data-theme="dark"] .card-body .badge {
+    color: white !important;
+}
+
+/* ULTRA-SPECIFIC TARGETING FOR PROBLEM AREAS */
+html[data-theme="dark"] .card .card-body div.fw-medium {
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .card .card-body .col-sm-6 div {
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .card .card-body .col-12 div {
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .card .card-body h6.mb-1 {
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .card .card-body p.mb-0 {
+    color: #cbd5e1 !important;
+}
+
+/* Force all text nodes to be white */
+[data-theme="dark"] .card-body .g-3 > * {
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .card-body .g-3 > * > * {
+    color: #ffffff !important;
+}
+
+/* NUCLEAR OPTION - Force every possible text element */
+[data-theme="dark"] .card-body .row .col-sm-6,
+[data-theme="dark"] .card-body .row .col-12,
+[data-theme="dark"] .card-body .d-flex div,
+[data-theme="dark"] .card-body .mb-3,
+[data-theme="dark"] .card-body .fw-medium,
+[data-theme="dark"] .card-body .mb-1,
+[data-theme="dark"] .card-body .mb-0 {
+    color: #ffffff !important;
+}
+
+/* COMPREHENSIVE DARK THEME TEXT FIX - Multiple selector approaches */
+
+/* Approach 1: Standard data-theme targeting */
+[data-theme="dark"] .card-body,
+[data-theme="dark"] .card-body div,
+[data-theme="dark"] .card-body span,
+[data-theme="dark"] .card-body p,
+[data-theme="dark"] .card-body h1,
+[data-theme="dark"] .card-body h2,
+[data-theme="dark"] .card-body h3,
+[data-theme="dark"] .card-body h4,
+[data-theme="dark"] .card-body h5,
+[data-theme="dark"] .card-body h6 {
+    color: #ffffff !important;
+}
+
+/* Approach 2: HTML element targeting */
+html[data-theme="dark"] .card-body,
+html[data-theme="dark"] .card-body div,
+html[data-theme="dark"] .card-body span,
+html[data-theme="dark"] .card-body p,
+html[data-theme="dark"] .card-body h1,
+html[data-theme="dark"] .card-body h2,
+html[data-theme="dark"] .card-body h3,
+html[data-theme="dark"] .card-body h4,
+html[data-theme="dark"] .card-body h5,
+html[data-theme="dark"] .card-body h6 {
+    color: #ffffff !important;
+}
+
+/* Approach 3: Body class targeting (in case JS adds class to body) */
+body.dark-theme .card-body,
+body.dark-theme .card-body div,
+body.dark-theme .card-body span,
+body.dark-theme .card-body p,
+body.dark-theme .card-body h1,
+body.dark-theme .card-body h2,
+body.dark-theme .card-body h3,
+body.dark-theme .card-body h4,
+body.dark-theme .card-body h5,
+body.dark-theme .card-body h6 {
+    color: #ffffff !important;
+}
+
+/* Approach 4: Direct targeting with dark background assumption */
+.card[style*="background"]:not([style*="background: #fff"]) .card-body,
+.card[style*="background"]:not([style*="background: #fff"]) .card-body * {
+    color: #ffffff !important;
+}
+
+/* Card body styling is now handled by the comprehensive rule above */
+
+/* All card and form styling is now handled by the comprehensive rule above */
+
+/* COMPREHENSIVE DARK MODE TEXT STYLING - ALL TEXT WHITE */
+[data-theme="dark"] * {
+    color: #ffffff !important;
+}
+
+/* Keep specific elements with their intended colors */
+[data-theme="dark"] .badge,
+[data-theme="dark"] .btn,
+[data-theme="dark"] .btn *,
+[data-theme="dark"] .alert,
+[data-theme="dark"] .alert *,
+[data-theme="dark"] .text-primary,
+[data-theme="dark"] .text-success,
+[data-theme="dark"] .text-danger,
+[data-theme="dark"] .text-warning,
+[data-theme="dark"] .text-info {
+    color: inherit !important;
+}
+
+/* Ensure form labels are visible but slightly dimmed */
+[data-theme="dark"] .form-label,
+[data-theme="dark"] label {
+    color: #e2e8f0 !important;
+}
+
+/* Keep muted text slightly dimmed but visible */
+[data-theme="dark"] .text-muted {
+    color: #cbd5e1 !important;
+}
+
+/* Ensure form placeholders are visible in dark mode */
+[data-theme="dark"] .form-control::placeholder,
+[data-theme="dark"] .form-select::placeholder {
+    color: #94a3b8 !important;
+    opacity: 0.8;
+}
+
+/* Ensure all input text is white in dark mode */
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+    color: #ffffff !important;
+}
+
+/* Ensure all paragraph and div text is white in dark mode */
+[data-theme="dark"] p,
+[data-theme="dark"] div,
+[data-theme="dark"] span {
+    color: #ffffff !important;
+}
+
+/* Ensure all heading text is white in dark mode */
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6 {
+    color: #ffffff !important;
+}
+
+/* Override Bootstrap's default text colors in dark mode */
+[data-theme="dark"] .text-dark,
+[data-theme="dark"] .text-body,
+[data-theme="dark"] .text-body-secondary {
+    color: #ffffff !important;
+}
+
+/* Ensure all list items are white in dark mode */
+[data-theme="dark"] li,
+[data-theme="dark"] ul,
+[data-theme="dark"] ol {
+    color: #ffffff !important;
+}
+
+/* Ensure all table text is white in dark mode */
+[data-theme="dark"] td,
+[data-theme="dark"] th {
+    color: #ffffff !important;
+}
+
+/* Ensure all card text is white in dark mode */
+[data-theme="dark"] .card-text,
+[data-theme="dark"] .card-title,
+[data-theme="dark"] .card-subtitle {
+    color: #ffffff !important;
+}
+
+/* All text styling is now handled by the comprehensive rule above */
+
+/* All heading and text styling is now handled by the comprehensive rule above */
+
+/* Navbar and stats styling is now handled by the comprehensive rule above */
+
+/* Button styling is now handled by the comprehensive rule above */
+
+/* Button hover states are now handled by the comprehensive rule above */
+
+/* Badge and footer styling is now handled by the comprehensive rule above */
+
+/* Alert styling is now handled by the comprehensive rule above */
+
+/* Additional dark mode improvements */
+[data-theme="dark"] .border-bottom {
+    border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .dropdown-divider {
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .modal-content {
+    background-color: var(--bg-primary);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .modal-header {
+    border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .modal-footer {
+    border-top-color: var(--border-color);
+}
+
+[data-theme="dark"] .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Input focus improvements for dark mode */
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-select:focus {
+    background-color: var(--bg-secondary);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgb(37 99 235 / 0.2);
+    color: var(--text-primary);
+}
+
+/* Table improvements for dark mode */
+[data-theme="dark"] .table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+[data-theme="dark"] .table td,
+[data-theme="dark"] .table th {
+    border-color: var(--border-color);
+}
+
+/* List group improvements */
+[data-theme="dark"] .list-group-item {
+    background-color: var(--bg-primary);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .list-group-item:hover {
+    background-color: var(--bg-tertiary);
+}
+
+/* Tooltip and popover improvements */
+[data-theme="dark"] .tooltip .tooltip-inner {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .popover {
+    background-color: var(--bg-primary);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .popover-header {
+    background-color: var(--bg-tertiary);
+    border-bottom-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .popover-body {
+    color: var(--text-secondary);
+}
+
+/* Progress bar improvements */
+[data-theme="dark"] .progress {
+    background-color: var(--bg-tertiary);
+}
+
+/* Breadcrumb improvements */
+[data-theme="dark"] .breadcrumb {
+    background-color: var(--bg-secondary);
+}
+
+[data-theme="dark"] .breadcrumb-item {
+    color: var(--text-secondary);
+}
+
+[data-theme="dark"] .breadcrumb-item.active {
+    color: var(--text-primary);
+}
+
+/* Pagination improvements */
+[data-theme="dark"] .page-link {
+    background-color: var(--bg-primary);
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+}
+
+[data-theme="dark"] .page-link:hover {
+    background-color: var(--bg-tertiary);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .page-item.active .page-link {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+/* Text contrast improvements are now handled by the comprehensive rule above */
+
+/* Search result styling is now handled by the comprehensive rule above */
+
+/* Profile avatar styling is now handled by the comprehensive rule above */
+
+/* Navbar toggler styling is now handled by the comprehensive rule above */
+
+/* Text selection styling is now handled by the comprehensive rule above */
+
+/* Scrollbar styling for dark mode */
+[data-theme="dark"] ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* Code and pre element styling is now handled by the comprehensive rule above */
+
+/* Link styling is now handled by the comprehensive rule above */
+
+/* Form check styling is now handled by the comprehensive rule above */
+
+/* File input styling is now handled by the comprehensive rule above */
+
+/* Toast styling is now handled by the comprehensive rule above */
+
+/* Animation Classes */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-in {
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+}
+
+/* Utility Classes */
+.text-primary { color: var(--primary-color) !important; }
+.text-secondary { color: var(--text-secondary) !important; }
+.text-muted { color: var(--text-muted) !important; }
+.bg-primary-custom { background-color: var(--bg-primary) !important; }
+.bg-secondary-custom { background-color: var(--bg-secondary) !important; }
+.border-custom { border-color: var(--border-color) !important; }
+
+/* Custom Badge Styles */
+.badge-year {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    font-weight: 500;
+}
+
+.badge-branch {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: white;
+    font-weight: 500;
+}
+
+.badge-section {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+    font-weight: 500;
+}
+
+.badge-role {
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    color: white;
+    font-weight: 500;
+}
