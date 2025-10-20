@@ -24,10 +24,11 @@ TEMPLATES_DIRS =os.path.join(BASE_DIR,'templates')
 SECRET_KEY = 'django-insecure-7=90#3b3!i1s%ir0ww2ycut#an+$3!xn267xdbwg=_4!u02&#n'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False  #Production time false deployment
+# DEBUG = True  #Local time True
 
-ALLOWED_HOSTS = []
-# ALLOWED_HOSTS = ['192.168.219.131']
+# ALLOWED_HOSTS = []
+ALLOWED_HOSTS =  ['.onrender.com'] #add Render’s domain and localhost for deployment & Production
 
 
 # Application definition
@@ -44,6 +45,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware', # <-- ADD THIS For  Deployment
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -122,7 +124,9 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS=[
     BASE_DIR/ "static"
 ]
-STATIC_ROOT = os.path.join(BASE_DIR, '/')
+# STATIC_ROOT = os.path.join(BASE_DIR, '/')
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles') # This is the directory where `collectstatic` will gather all static files for deployment.
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 MEDIA_ROOT =os.path.join(BASE_DIR,'media')
 MEDIA_URL ='media/'
